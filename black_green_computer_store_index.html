@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GroveTech — PCs & Accessories</title>
+  <meta name="description" content="GroveTech — Modern gaming & workstation PCs, peripherals, and accessories. Black & neon-green theme reference site."/>
+  <style>
+    :root{
+      --bg:#0b0b0b; /* deep black */
+      --panel:#0f1713; /* slightly lighter black */
+      --accent:#00e676; /* neon green */
+      --muted:#9aa79a;
+      --glass: rgba(255,255,255,0.03);
+      --card-shadow: 0 6px 18px rgba(0,0,0,0.6);
+      --radius:14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg, var(--bg) 0%, #07110d 100%);
+      color:#e6f6ea;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.35;
+    }
+
+    /* Top navigation */
+    .nav{
+      display:flex;
+      gap:24px;
+      align-items:center;
+      justify-content:space-between;
+      padding:20px 28px;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+      border-bottom:1px solid rgba(0,0,0,0.35);
+      position:sticky; top:0; z-index:50;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg, #04220f, #03321a);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:20px;box-shadow:inset 0 -6px 18px rgba(0,0,0,0.6);
+    }
+    .brand h1{font-size:18px;margin:0}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .nav-links a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px}
+    .nav-links a:hover{color:var(--accent);background:var(--glass)}
+
+    .cta{background:linear-gradient(90deg,var(--accent),#00ff88);color:#00120b;padding:10px 14px;border-radius:12px;font-weight:700;text-decoration:none}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 460px;gap:36px;align-items:center;padding:56px 28px}
+    .hero .left h2{font-size:40px;margin:0 0 12px}
+    .hero .left p{color:var(--muted);max-width:60ch}
+    .search-bar{margin-top:20px;display:flex;gap:8px}
+    .search-bar input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .search-bar button{padding:12px 16px;border-radius:12px;border:none;background:var(--accent);color:#021207;font-weight:700}
+
+    .hero-card{background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(255,255,255,0.02));padding:20px;border-radius:16px;box-shadow:var(--card-shadow);border:1px solid rgba(0,255,120,0.06)}
+    .hero-card h3{margin:0 0 6px}
+    .specs{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+
+    /* Product grid */
+    .container{padding:24px 28px}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.03));padding:14px;border-radius:12px;border:1px solid rgba(0,0,0,0.5);box-shadow:0 10px 30px rgba(2,8,6,0.6)}
+    .thumb{height:140px;border-radius:10px;background:#07110d;display:flex;align-items:center;justify-content:center;margin-bottom:12px;overflow:hidden}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+    .pc-name{font-weight:700;margin:0 0 6px}
+    .price{font-size:16px;color:var(--accent);font-weight:800}
+    .meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+    .btn{padding:8px 10px;border-radius:10px;border:none;background:transparent;color:var(--muted);cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#00ff88);color:#021207;font-weight:700}
+
+    /* Featured banner */
+    .banner{margin:20px 0;padding:18px;border-radius:12px;background:linear-gradient(90deg, rgba(0,230,118,0.06), rgba(0,0,0,0.03));border:1px solid rgba(0,255,120,0.05);display:flex;align-items:center;justify-content:space-between}
+
+    footer{padding:28px;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;gap:20px;padding:28px}
+      .hero .left h2{font-size:28px}
+    }
+
+    /* small utilities */
+    .pill{background:rgba(255,255,255,0.02);padding:6px 10px;border-radius:999px;font-size:13px;color:var(--muted)}
+
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="brand">
+      <div class="logo">GT</div>
+      <div>
+        <h1>GroveTech</h1>
+        <p>Gaming & workstation PCs</p>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#">Home</a>
+      <a href="#products">Products</a>
+      <a href="#builds">Custom Builds</a>
+      <a href="#contact">Contact</a>
+      <a class="cta" href="#">Shop Now</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="left">
+        <h2>Powerful PCs. Sleek design. Neon green performance.</h2>
+        <p>Prebuilt gaming rigs, high-performance workstations, and the peripherals you need — all in one reference demo page. Browse curated systems optimized for streaming, AAA gaming, and creative work.</p>
+
+        <div class="search-bar">
+          <input id="search" placeholder="Search for GPU, CPU, or model (e.g. RTX 4070, Ryzen 9)" />
+          <button onclick="applySearch()">Search</button>
+        </div>
+
+        <div style="margin-top:18px; display:flex; gap:10px; align-items:center">
+          <div class="pill">Free delivery over $99</div>
+          <div class="pill">14-day returns</div>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <h3>Featured: Nova X1</h3>
+        <p style="margin:6px 0 12px;color:var(--muted)">Intel i9 · RTX 4090 · 32GB DDR5 · 2TB NVMe</p>
+        <div class="specs">
+          <div class="pill">4.9 ⭐ (124)</div>
+          <div class="pill">2-year warranty</div>
+          <div class="pill">Ready to ship</div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:10px">
+          <button class="btn primary">Buy Now - $3899</button>
+          <button class="btn">Compare</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="container" id="products">
+      <div class="section-title">
+        <h3 style="margin:0">Popular systems</h3>
+        <div style="color:var(--muted)">Showing <strong id="count">6</strong> products</div>
+      </div>
+
+      <div class="grid" id="productGrid">
+
+        <!-- Product card 1 -->
+        <article class="card" data-title="Nova X1" data-price="3899">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1615874959479-9b2b6a3f5f41?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&s=000" alt="pc"/></div>
+          <div>
+            <p class="pc-name">Nova X1</p>
+            <p style="margin:0;color:var(--muted);font-size:13px">Intel i9 · RTX 4090 · 32GB DDR5</p>
+            <div class="meta">
+              <div class="price">$3,899</div>
+              <div>
+                <button class="btn" onclick="quickView(this)">Quick view</button>
+                <button class="btn primary">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product card 2 -->
+        <article class="card" data-title="GreenBlade S" data-price="1499">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1603791440384-56cd371ee9a7?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=000" alt="pc2"/></div>
+          <p class="pc-name">GreenBlade S</p>
+          <p style="margin:0;color:var(--muted);font-size:13px">Ryzen 7 · RTX 4070 · 16GB · 1TB SSD</p>
+          <div class="meta">
+            <div class="price">$1,499</div>
+            <div>
+              <button class="btn" onclick="quickView(this)">Quick view</button>
+              <button class="btn primary">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product card 3 -->
+        <article class="card" data-title="StudioCore Pro" data-price="2299">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000" alt="pc3"/></div>
+          <p class="pc-name">StudioCore Pro</p>
+          <p style="margin:0;color:var(--muted);font-size:13px">Ryzen 9 · RTX 4080 · 64GB · 4TB NVMe</p>
+          <div class="meta">
+            <div class="price">$2,299</div>
+            <div>
+              <button class="btn" onclick="quickView(this)">Quick view</button>
+              <button class="btn primary">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product card 4 -->
+        <article class="card" data-title="MiniForge" data-price="799">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1555617117-08fda6c9f07e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000" alt="pc4"/></div>
+          <p class="pc-name">MiniForge</p>
+          <p style="margin:0;color:var(--muted);font-size:13px">Intel i5 · GTX 1660 · 16GB · 512GB SSD</p>
+          <div class="meta">
+            <div class="price">$799</div>
+            <div>
+              <button class="btn" onclick="quickView(this)">Quick view</button>
+              <button class="btn primary">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product card 5 -->
+        <article class="card" data-title="Arcus 3080" data-price="1699">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000" alt="pc5"/></div>
+          <p class="pc-name">Arcus 3080</p>
+          <p style="margin:0;color:var(--muted);font-size:13px">Intel i7 · RTX 3080 · 32GB · 2TB</p>
+          <div class="meta">
+            <div class="price">$1,699</div>
+            <div>
+              <button class="btn" onclick="quickView(this)">Quick view</button>
+              <button class="btn primary">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product card 6 -->
+        <article class="card" data-title="Streamer Rig X" data-price="1299">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1612832021177-cc7aaecb44f7?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000" alt="pc6"/></div>
+          <p class="pc-name">Streamer Rig X</p>
+          <p style="margin:0;color:var(--muted);font-size:13px">Ryzen 7 · RTX 4070 Ti · 32GB · 1TB</p>
+          <div class="meta">
+            <div class="price">$1,299</div>
+            <div>
+              <button class="btn" onclick="quickView(this)">Quick view</button>
+              <button class="btn primary">Add</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="banner">
+        <div>
+          <strong>Build your own PC</strong>
+          <div style="color:var(--muted);margin-top:6px">Choose parts, test compatibility, and order assembled.</div>
+        </div>
+        <div>
+          <button class="btn primary">Start builder</button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <div>
+      © <strong>GroveTech</strong> — designed as a reference demo. <span style="color:var(--muted)">All images are placeholders.</span>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <div class="pill">Privacy</div>
+      <div class="pill">Terms</div>
+    </div>
+  </footer>
+
+  <script>
+    // Small interactive helpers used in the demo
+    function quickView(btn){
+      const card = btn.closest('.card');
+      const title = card.dataset.title || card.querySelector('.pc-name').innerText;
+      const price = card.dataset.price || card.querySelector('.price').innerText;
+      alert(title + '\nPrice: $' + price + '\n\nThis is a demo quick-view. Replace with modal or product page.');
+    }
+
+    function applySearch(){
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const items = document.querySelectorAll('#productGrid .card');
+      let shown = 0;
+      items.forEach(it => {
+        const title = (it.dataset.title || it.querySelector('.pc-name').innerText).toLowerCase();
+        const text = it.innerText.toLowerCase();
+        const match = q === '' || title.includes(q) || text.includes(q);
+        it.style.display = match ? 'block' : 'none';
+        if(match) shown++;
+      });
+      document.getElementById('count').innerText = shown;
+    }
+
+    // Accessibility: press Enter in search
+    document.getElementById('search').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ applySearch(); }});
+  </script>
+
+</body>
+</html>
